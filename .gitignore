@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.local.json
+config.json
+routing.json
+node_modules/
+.clasp.json
+.clasprc.json
+*.log
+.DS_Store

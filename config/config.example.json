@@ -1,0 +1,30 @@
+{
+  "_comment": "This file documents every Apps Script Property the workbench expects. Do NOT fill in real values here and commit them. Set real values via Apps Script Project Settings > Script Properties, or copy this file to a local, gitignored config.json for reference.",
+
+  "ALLOWED_SENDERS": "you@example.com,teammate@example.com",
+  "_ALLOWED_SENDERS_NOTE": "Comma-separated list of email addresses allowed to issue instructions.",
+
+  "TASK_SPREADSHEET_ID": "REPLACE_ME_WITH_GOOGLE_SHEET_ID",
+  "_TASK_SPREADSHEET_ID_NOTE": "The Google Sheet ID (from its URL) containing the 'Tasks' tab.",
+
+  "GITHUB_TOKEN": "REPLACE_ME_WITH_FINE_GRAINED_TOKEN",
+  "_GITHUB_TOKEN_NOTE": "Fine-grained GitHub PAT scoped to Issues: read & write on the target repo(s) only.",
+
+  "DEFAULT_GITHUB_OWNER": "loggingchance",
+  "DEFAULT_GITHUB_REPO": "ClaudeWB",
+
+  "REPO_MAP_JSON": "{\"DEFAULT\":{\"owner\":\"loggingchance\",\"repo\":\"ClaudeWB\"}}",
+  "_REPO_MAP_JSON_NOTE": "JSON string mapping a 'Project:' tag in the email to an owner/repo. See config/routing.example.json for a readable version of the same data.",
+
+  "PROCESSED_LABEL": "Workbench/Processed",
+  "FAILED_LABEL": "Workbench/Failed",
+  "NEEDS_APPROVAL_LABEL": "Workbench/NeedsApproval",
+  "IGNORED_LABEL": "Workbench/Ignored",
+  "DONE_LABEL": "Workbench/Done",
+
+  "TIMEZONE": "America/New_York",
+  "_TIMEZONE_NOTE": "Used for formatting Received At / Last Updated / Completed At columns.",
+
+  "MAX_EMAILS_PER_RUN": "20",
+  "_MAX_EMAILS_PER_RUN_NOTE": "Safety cap on how many unread instruction emails are processed per trigger run."
+}

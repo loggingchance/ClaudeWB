@@ -1,0 +1,8 @@
+{
+  "_comment": "Project-to-repo routing map for [CODE] tasks. The 'Project: <NAME>' line in an instruction email is matched against these keys (case-insensitive). If no match is found, DEFAULT is used and the task is flagged for review. This is the readable source for REPO_MAP_JSON in config.example.json.",
+
+  "DEFAULT": {
+    "owner": "loggingchance",
+    "repo": "ClaudeWB"
+  }
+}
