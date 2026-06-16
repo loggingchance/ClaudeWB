@@ -30,6 +30,9 @@ In the Apps Script editor: **Project Settings > Script Properties > Add script p
 - `PROCESSED_LABEL`, `FAILED_LABEL`, `NEEDS_APPROVAL_LABEL`, `IGNORED_LABEL`, `DONE_LABEL` (optional — defaults match the spec)
 - `TIMEZONE`
 - `MAX_EMAILS_PER_RUN`
+- `ANTHROPIC_API_KEY` (only needed for `[WRITE]`/`[REPORT]`/`[REVIEW]` tasks — see https://console.anthropic.com)
+- `ANTHROPIC_MODEL` (optional — defaults to `claude-sonnet-4-6`)
+- `DRAFTS_FOLDER_ID` (optional — Drive folder ID to file generated drafts into)
 
 ## 5. Authorize scopes
 

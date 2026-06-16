@@ -7,9 +7,9 @@
 | `[CODE]` | CODE | `GitHub.gs::routeCodeTask` | Creates a GitHub issue in the mapped repo (default `loggingchance/ClaudeWB`) |
 | `[DRIVE]` | DRIVE | `DriveWorker.gs::routeDriveTask` | Creates a read-only inventory spreadsheet of the supplied Drive folder |
 | `[PHOTO]` | PHOTO | `PhotoWorker.gs::routePhotoTask` | Creates a read-only image/video inventory spreadsheet with suggested grouping |
-| `[WRITE]` | WRITE | `Router.gs::routeWritingTask` | Logs the task as `Waiting`, assigned to `human-review` |
-| `[REPORT]` | REPORT | `Router.gs::routeWritingTask` | Same as `[WRITE]` |
-| `[REVIEW]` | REVIEW | `Router.gs::routeWritingTask` | Same as `[WRITE]` |
+| `[WRITE]` | WRITE | `WritingWorker.gs::routeWritingTask` | Drafts content via the Claude API (using the instruction + any text-based attachments) and creates a private Google Doc; emails the link back |
+| `[REPORT]` | REPORT | `WritingWorker.gs::routeWritingTask` | Same as `[WRITE]` |
+| `[REVIEW]` | REVIEW | `WritingWorker.gs::routeWritingTask` | Same as `[WRITE]` |
 | `[APPROVE]` | n/a | `Approval.gs::processApprovalMessages` | Records approval decision, does not execute |
 | `[REJECT]` | n/a | `Approval.gs::processApprovalMessages` | Records rejection |
 | `[STATUS]` | n/a | Not yet implemented | Reserved for a future "what's the status of task X" query |
@@ -33,6 +33,15 @@ in either the subject or body (case-insensitive). If found, it's used to look up
 - `...?id=<ID>` (the older "open" URL style)
 
 `DriveWorker.gs` and `PhotoWorker.gs` both check all extracted links first, then fall back to scanning the raw instruction body, via `extractDriveFolderId_FromTask_`.
+
+## Writing task attachments
+
+`parseInstructionEmail` (in `GmailIntake.gs`) captures email attachments into `task.attachments`. `WritingWorker.gs::extractAttachmentText_` reads supported types into plain text:
+
+- `text/plain` — read directly.
+- `application/pdf`, `.doc`, `.docx` — uploaded to Drive with Google's built-in format conversion (OCR for PDFs), read via `DocumentApp`, then the temporary converted file is deleted. The original attachment itself is never stored anywhere.
+
+Unsupported types (images, spreadsheets, etc.) and anything over 15MB are skipped and logged, not treated as a failure. The extracted text plus the instruction become the prompt sent to the Claude API (`generateDraft_`). See `docs/safety-model.md` for what this does and doesn't do automatically.
 
 ## Adding a new tag
 

@@ -11,6 +11,7 @@ Tracking for build-out of the workbench, separate from the per-instruction `Task
 - [x] docs/ setup and operational guides
 - [x] Placeholder cloud-workers/ and admin-dashboard/ READMEs
 - [x] scripts/ validation helpers
+- [x] AI-drafted Google Doc generation for [WRITE]/[REPORT]/[REVIEW], with text-based attachment extraction (PDF/Word/plain text via Drive conversion)
 
 ## Not started (post-MVP, see BUILD_SPEC.md)
 
@@ -19,7 +20,6 @@ Tracking for build-out of the workbench, separate from the per-instruction `Task
 - [ ] Photo AI classification
 - [ ] Cloud Run workers (drive-worker, rag-sync-worker)
 - [ ] Admin dashboard web app
-- [ ] Google Doc / repo draft generation for [WRITE]/[REPORT]/[REVIEW]
 
 ## Open questions for the user
 

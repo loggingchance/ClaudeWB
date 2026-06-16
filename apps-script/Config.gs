@@ -77,7 +77,10 @@ function getConfig() {
     ignoredLabel: props.getProperty('IGNORED_LABEL') || 'Workbench/Ignored',
     doneLabel: props.getProperty('DONE_LABEL') || 'Workbench/Done',
     timezone: props.getProperty('TIMEZONE') || Session.getScriptTimeZone() || 'America/New_York',
-    maxEmailsPerRun: parseInt(props.getProperty('MAX_EMAILS_PER_RUN') || '20', 10)
+    maxEmailsPerRun: parseInt(props.getProperty('MAX_EMAILS_PER_RUN') || '20', 10),
+    anthropicApiKey: props.getProperty('ANTHROPIC_API_KEY') || null,
+    anthropicModel: props.getProperty('ANTHROPIC_MODEL') || 'claude-sonnet-4-6',
+    draftsFolderId: props.getProperty('DRAFTS_FOLDER_ID') || null
   };
 }
 

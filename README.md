@@ -42,15 +42,17 @@ MVP — Google Apps Script implementation only. `cloud-workers/` and `admin-dash
 - GitHub issue creation for `[CODE]` tasks (default repo: `loggingchance/ClaudeWB`).
 - Safe, non-destructive Drive folder inventory (creates a spreadsheet, never modifies originals).
 - Safe, non-destructive photo/video inventory.
-- Placeholder logging for `[WRITE]`, `[REPORT]`, `[REVIEW]`.
+- AI-drafted Google Docs for `[WRITE]`, `[REPORT]`, `[REVIEW]` tasks, using the instruction plus any text-based email attachments (PDF/Word/plain text) as source material. Drafts are always private — never shared, published, or sent anywhere but back to you as a link.
 - Approval-required flagging for risky actions (logged, not yet auto-executed).
 
 ## Required Google/GitHub permissions
 
 - Gmail: read, send, and label messages (for the dedicated workbench account).
 - Google Sheets: create/edit the task log spreadsheet and any inventory spreadsheets.
-- Google Drive: read-only listing of folders you explicitly share with the workbench account.
+- Google Drive: read-only listing of folders you explicitly share with the workbench account, plus the ability to create new files (inventory spreadsheets, draft Docs, and temporary conversion files for attachment text extraction).
+- Google Docs: create new documents for `[WRITE]`/`[REPORT]`/`[REVIEW]` drafts.
 - GitHub: a fine-grained personal access token scoped to **Issues: read & write** on the target repo(s) only. No admin, contents-write, or merge permissions needed.
+- Anthropic (Claude) API key: used only for `[WRITE]`/`[REPORT]`/`[REVIEW]` drafting. Without it, those tasks are flagged `Needs Approval` instead.
 
 ## Setup overview
 

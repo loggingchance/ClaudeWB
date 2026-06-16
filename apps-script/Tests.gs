@@ -63,6 +63,19 @@ function test_buildGitHubIssuePayload() {
   assertTrue_(payload.body.indexOf('Please fix the thing') !== -1, 'payload.body contains instruction');
 }
 
+function test_buildDraftPrompt() {
+  var task = {
+    category: 'REPORT',
+    instruction: 'Summarize Q1 harvest volumes by stand.'
+  };
+  var prompt = buildDraftPrompt_(task, '');
+  assertTrue_(prompt.indexOf('report') !== -1, 'buildDraftPrompt_ mentions category');
+  assertTrue_(prompt.indexOf('Summarize Q1 harvest volumes by stand.') !== -1, 'buildDraftPrompt_ includes instruction');
+
+  var withSource = buildDraftPrompt_(task, '--- notes.txt ---\nRaw field notes here');
+  assertTrue_(withSource.indexOf('Raw field notes here') !== -1, 'buildDraftPrompt_ includes attachment source text');
+}
+
 function test_riskRules() {
   // Spot-check the documented examples from BUILD_SPEC.md's "Risk Levels" section.
   assertEqual_(RISK.LOW, 'Low', 'RISK.LOW value');
@@ -94,6 +107,7 @@ function runAllTests() {
     test_extractDriveFolderId,
     test_inferProject,
     test_buildGitHubIssuePayload,
+    test_buildDraftPrompt,
     test_riskRules
   ];
   var failures = 0;

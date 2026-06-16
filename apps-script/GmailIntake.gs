@@ -103,7 +103,8 @@ function parseInstructionEmail(message) {
     instruction: body.trim(),
     category: classifyTask(subject, body),
     project: inferProject(subject, body),
-    links: extractLinks(body)
+    links: extractLinks(body),
+    attachments: message.getAttachments({ includeInlineImages: false })
   };
 }
 

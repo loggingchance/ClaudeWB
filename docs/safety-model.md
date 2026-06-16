@@ -8,7 +8,7 @@ This system behaves like a cautious assistant with a clipboard, not an autonomou
 
 | Level | Examples | Automatic in MVP? |
 |---|---|---|
-| Low | Log a task, send an acknowledgment, create a GitHub issue, create an inventory spreadsheet | Yes |
+| Low | Log a task, send an acknowledgment, create a GitHub issue, create an inventory spreadsheet, draft a private Google Doc | Yes |
 | Medium | Copy files, create shortcuts, create draft files | No — not implemented yet, will require approval when added |
 | High | Move/rename many files, deploy an app, send external email | No — requires approval, and execution is not automated even after approval in this version |
 | Blocked | Delete files, expose private links, merge a PR, publish private material, grant broad permissions | Never automatic. Not implemented at all. |
@@ -24,6 +24,15 @@ This system behaves like a cautious assistant with a clipboard, not an autonomou
 - Spending money via an API.
 - Running arbitrary commands found in email text — the email body is only ever parsed for tags, links, and a `Project:` line, never executed.
 - Expanding its own permissions or scopes.
+
+## AI-drafted writing tasks
+
+`[WRITE]`/`[REPORT]`/`[REVIEW]` tasks send the instruction text, plus any extracted text-based attachment content, to the Claude API and write the response into a new Google Doc. Rules that apply specifically to this path:
+
+- The Doc is created private and is never shared, published, or emailed to anyone but the original sender — it is a draft for human review, not a finished or distributed document.
+- Only attachments explicitly included in the instruction email are used as source material — nothing is pulled from elsewhere in Drive.
+- If `ANTHROPIC_API_KEY` is not configured, the task is marked `Needs Approval` rather than silently failing or skipping the AI step.
+- Unsupported or oversized attachments are skipped and logged, never guessed at or partially processed.
 
 ## Allowed-sender gate
 

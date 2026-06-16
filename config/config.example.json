@@ -26,5 +26,14 @@
   "_TIMEZONE_NOTE": "Used for formatting Received At / Last Updated / Completed At columns.",
 
   "MAX_EMAILS_PER_RUN": "20",
-  "_MAX_EMAILS_PER_RUN_NOTE": "Safety cap on how many unread instruction emails are processed per trigger run."
+  "_MAX_EMAILS_PER_RUN_NOTE": "Safety cap on how many unread instruction emails are processed per trigger run.",
+
+  "ANTHROPIC_API_KEY": "REPLACE_ME_WITH_ANTHROPIC_API_KEY",
+  "_ANTHROPIC_API_KEY_NOTE": "Required for [WRITE]/[REPORT]/[REVIEW] tasks. Get a key at https://console.anthropic.com. Without this set, writing tasks are flagged Needs Approval instead of failing.",
+
+  "ANTHROPIC_MODEL": "claude-sonnet-4-6",
+  "_ANTHROPIC_MODEL_NOTE": "Defaults to claude-sonnet-4-6 if unset.",
+
+  "DRAFTS_FOLDER_ID": "",
+  "_DRAFTS_FOLDER_ID_NOTE": "Optional. If set, generated draft Docs are moved into this Drive folder ID instead of staying in My Drive root."
 }
