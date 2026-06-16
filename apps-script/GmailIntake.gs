@@ -111,7 +111,7 @@ function parseInstructionEmail(message) {
  * Returns the first recognized tag found in the subject, or null.
  */
 function classifyTask(subject, body) {
-  var match = subject.match(/\[([A-Z]+)\]/);
+  var match = subject.match(/\[([A-Za-z]+)\]/);
   if (match && SUPPORTED_TAGS.indexOf(match[1].toUpperCase()) !== -1) {
     return match[1].toUpperCase();
   }
